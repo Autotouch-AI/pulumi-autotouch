@@ -1,0 +1,251 @@
+{
+  "config": {
+    "variables": {
+      "apiKey": {
+        "default": "",
+        "defaultInfo": {
+          "environment": [
+            "AUTOTOUCH_API_KEY"
+          ]
+        },
+        "description": "Autotouch Developer API key. Falls back to the AUTOTOUCH_API_KEY environment variable.",
+        "secret": true,
+        "type": "string"
+      },
+      "baseUrl": {
+        "default": "https://app.autotouch.ai/api",
+        "defaultInfo": {
+          "environment": [
+            "AUTOTOUCH_BASE_URL"
+          ]
+        },
+        "description": "Optional Autotouch API base URL override (default: https://app.autotouch.ai/api). Falls back to AUTOTOUCH_BASE_URL.",
+        "type": "string"
+      }
+    }
+  },
+  "description": "A Pulumi provider for managing B2B leads, companies, and API authentication in Autotouch AI (https://www.autotouch.ai).",
+  "displayName": "Autotouch AI",
+  "functions": {
+    "autotouch:index:checkAuth": {
+      "inputs": {
+        "type": "object"
+      },
+      "outputs": {
+        "properties": {
+          "grantedScopes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "organizationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "organizationId",
+          "grantedScopes"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "homepage": "https://www.autotouch.ai",
+  "keywords": [
+    "autotouch",
+    "sales",
+    "outbound",
+    "crm",
+    "category/utility"
+  ],
+  "license": "MIT",
+  "logoUrl": "https://raw.githubusercontent.com/Autotouch-AI/pulumi-autotouch/main/docs/logo.svg",
+  "name": "autotouch",
+  "pluginDownloadURL": "github://api.github.com/Autotouch-AI",
+  "provider": {
+    "inputProperties": {
+      "apiKey": {
+        "default": "",
+        "defaultInfo": {
+          "environment": [
+            "AUTOTOUCH_API_KEY"
+          ]
+        },
+        "description": "Autotouch Developer API key. Falls back to the AUTOTOUCH_API_KEY environment variable.",
+        "secret": true,
+        "type": "string"
+      },
+      "baseUrl": {
+        "default": "https://app.autotouch.ai/api",
+        "defaultInfo": {
+          "environment": [
+            "AUTOTOUCH_BASE_URL"
+          ]
+        },
+        "description": "Optional Autotouch API base URL override (default: https://app.autotouch.ai/api). Falls back to AUTOTOUCH_BASE_URL.",
+        "type": "string"
+      }
+    },
+    "properties": {
+      "apiKey": {
+        "default": "",
+        "defaultInfo": {
+          "environment": [
+            "AUTOTOUCH_API_KEY"
+          ]
+        },
+        "description": "Autotouch Developer API key. Falls back to the AUTOTOUCH_API_KEY environment variable.",
+        "secret": true,
+        "type": "string"
+      },
+      "baseUrl": {
+        "default": "https://app.autotouch.ai/api",
+        "defaultInfo": {
+          "environment": [
+            "AUTOTOUCH_BASE_URL"
+          ]
+        },
+        "description": "Optional Autotouch API base URL override (default: https://app.autotouch.ai/api). Falls back to AUTOTOUCH_BASE_URL.",
+        "type": "string"
+      }
+    }
+  },
+  "publisher": "Autotouch AI",
+  "repository": "https://github.com/Autotouch-AI/pulumi-autotouch",
+  "resources": {
+    "autotouch:index:Company": {
+      "inputProperties": {
+        "domain": {
+          "description": "Primary web domain of the company (for example, acme.com).",
+          "type": "string"
+        },
+        "industry": {
+          "description": "Industry classification.",
+          "type": "string"
+        },
+        "linkedinUrl": {
+          "description": "Company LinkedIn page URL.",
+          "type": "string"
+        },
+        "location": {
+          "description": "Company headquarters location.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display name of the company.",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "companyId": {
+          "type": "string"
+        },
+        "domain": {
+          "description": "Primary web domain of the company (for example, acme.com).",
+          "type": "string"
+        },
+        "industry": {
+          "description": "Industry classification.",
+          "type": "string"
+        },
+        "linkedinUrl": {
+          "description": "Company LinkedIn page URL.",
+          "type": "string"
+        },
+        "location": {
+          "description": "Company headquarters location.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display name of the company.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "companyId"
+      ],
+      "requiredInputs": [
+        "name"
+      ]
+    },
+    "autotouch:index:Lead": {
+      "inputProperties": {
+        "companyDomain": {
+          "description": "Company web domain associated with the lead.",
+          "type": "string"
+        },
+        "companyName": {
+          "description": "Company name associated with the lead.",
+          "type": "string"
+        },
+        "email": {
+          "description": "Primary business email address of the lead.",
+          "type": "string"
+        },
+        "firstName": {
+          "description": "Lead first name.",
+          "type": "string"
+        },
+        "lastName": {
+          "description": "Lead last name.",
+          "type": "string"
+        },
+        "linkedinUrl": {
+          "description": "LinkedIn profile URL for the lead.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Job title of the lead.",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "companyDomain": {
+          "description": "Company web domain associated with the lead.",
+          "type": "string"
+        },
+        "companyName": {
+          "description": "Company name associated with the lead.",
+          "type": "string"
+        },
+        "email": {
+          "description": "Primary business email address of the lead.",
+          "type": "string"
+        },
+        "firstName": {
+          "description": "Lead first name.",
+          "type": "string"
+        },
+        "lastName": {
+          "description": "Lead last name.",
+          "type": "string"
+        },
+        "leadId": {
+          "type": "string"
+        },
+        "linkedinUrl": {
+          "description": "LinkedIn profile URL for the lead.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Job title of the lead.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "email",
+        "leadId"
+      ],
+      "requiredInputs": [
+        "email"
+      ]
+    }
+  },
+  "version": "0.1.0"
+}
